@@ -36,9 +36,9 @@ export default function TabsLayout() {
                 }}
             />
             <Tabs.Screen
-                name="countries"
+                name="machine"
                 options={{
-                    title: "Paises",
+                    title: "Máquinas",
                     tabBarIcon: () => (
                         <IconCountries/>
                     )

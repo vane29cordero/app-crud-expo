@@ -1,9 +1,9 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import CardCategory from "./components/cardCategory";
+import CardMachine from "./components/cardMachines";
 
-export default function CategoryModule() {
+export default function ModuleMachine() {
     // Url base de la API
     const urlApi = process.env.EXPO_PUBLIC_URL_API;
 
@@ -24,7 +24,7 @@ export default function CategoryModule() {
     // Listar
     const FunctionsDataList = async () => {
         try {
-            const response = await axios.get(urlApi + "/categories");
+            const response = await axios.get(urlApi + "/maquinas");
             setDataList(response.data.data || []);
         } catch (error) {
             console.error(error);
@@ -38,7 +38,7 @@ export default function CategoryModule() {
     // Eliminar
     const FunctionDelete = async (id) => {
         try {
-            const response = await axios.delete(urlApi + "/categories/" + id);
+            const response = await axios.delete(urlApi + "/maquinas/" + id);
             if (response.data.success) {
                 FunctionsDataList();
             }
@@ -48,11 +48,11 @@ export default function CategoryModule() {
     };
 
     // Abrir el modal con los datos para editar
-    const FunctionEdit = (category) => {
-        setEditId(category._id || category.id);
-        setName(category.name || "");
-        setDescription(category.description || "");
-        setImage(category.image || "");
+    const FunctionEdit = (machine) => {
+        setEditId(machine._id || machine.id);
+        setName(machine.name || "");
+        setDescription(machine.description || "");
+        setImage(machine.image || "");
         setIsVisible(true);
     };
 
@@ -72,9 +72,9 @@ export default function CategoryModule() {
             let response;
 
             if (editId) {
-                response = await axios.put(urlApi + "/categories/" + editId, body);
+                response = await axios.put(urlApi + "/maquinas/" + editId, body);
             } else {
-                response = await axios.post(urlApi + "/categories", body);
+                response = await axios.post(urlApi + "/maquinas", body);
             }
 
             if (response.data.success) {
@@ -90,7 +90,7 @@ export default function CategoryModule() {
         <View style={styles.container}>
             <View style={styles.topBar}>
                 <View>
-                    <Text style={styles.topTitle}>Categorías</Text>
+                    <Text style={styles.topTitle}>Máquinas</Text>
                     <Text style={styles.topSubtitle}>
                         {dataList.length} {dataList.length === 1 ? "disponible" : "disponibles"}
                     </Text>
@@ -104,9 +104,9 @@ export default function CategoryModule() {
                 <View style={styles.cardList}>
                     {dataList.length === 0 ? (
                         <View style={styles.emptyCard}>
-                            <Text style={styles.emptyTitle}>No hay categorías todavía</Text>
+                            <Text style={styles.emptyTitle}>No hay Máquinas todavía</Text>
                             <Text style={styles.emptySub}>
-                                Toca + Nuevo para agregar la primera categoría
+                                Toca + Nuevo para agregar la primera Máquina
                             </Text>
                         </View>
                     ) : (
@@ -116,7 +116,7 @@ export default function CategoryModule() {
                             keyExtractor={(item, index) => item._id || item.id || String(index)}
                             contentContainerStyle={styles.listGap}
                             renderItem={({ item }) => (
-                                <CardCategory
+                                <CardMachine
                                     id={item._id || item.id}
                                     name={item.name}
                                     description={item.description}
@@ -146,10 +146,10 @@ export default function CategoryModule() {
                     <View style={styles.headerModal}>
                         <View>
                             <Text style={styles.TextheaderModal}>
-                                {editId ? "Editar Categoría" : "Nueva Categoría"}
+                                {editId ? "Editar Máquina" : "Nueva Máquina"}
                             </Text>
                             <Text style={styles.subHeaderModal}>
-                                Completa los datos de la categoría
+                                Completa los datos de la Máquina
                             </Text>
                         </View>
                         <Pressable
@@ -179,7 +179,7 @@ export default function CategoryModule() {
                                 style={styles.textInputs}
                                 value={Description}
                                 onChangeText={setDescription}
-                                placeholder="Descripción de la categoría"
+                                placeholder="Descripción de la Máquina"
                                 placeholderTextColor="#9A9084"
                             />
 

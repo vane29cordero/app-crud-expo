@@ -1,9 +1,9 @@
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
-export default function CardCategory({ id, name, description, image, FunctionDelete, FunctionEdit }) {
+export default function CardMachine({ id, name, description, image, FunctionDelete, FunctionEdit }) {
 
-    // Mandamos los datos de la categoría al padre para llenar el formulario
-    const editCategory = () => {
+    // Mandamos los datos de la MACHINE al padre para llenar el formulario
+    const editMachine = () => {
         FunctionEdit({ id, name, description, image })
     }
 
@@ -17,7 +17,7 @@ export default function CardCategory({ id, name, description, image, FunctionDel
 
                 <View style={styles.infoBox}>
                     <View style={styles.badge}>
-                        <Text style={styles.badgeText}>CATEGORÍA</Text>
+                        <Text style={styles.badgeText}>MACHINE</Text>
                     </View>
                     <Text style={styles.title}>{name}</Text>
                     <Text style={styles.label}>Descripción</Text>
@@ -28,7 +28,7 @@ export default function CardCategory({ id, name, description, image, FunctionDel
             <View style={styles.divider} />
 
             <View style={styles.actionsRow}>
-                <Pressable onPress={editCategory} style={styles.btnEditBox}>
+                <Pressable onPress={editMachine} style={styles.btnEditBox}>
                     <Text style={styles.btnEdit}>Editar</Text>
                 </Pressable>
 

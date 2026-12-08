@@ -7,5 +7,3 @@ export default function RootLayout() {
         </Stack>
     );
 }
-
-export funcion NavigateUser()
